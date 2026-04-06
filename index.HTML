@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>محمد الأحمدي | مطور ويب</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Cairo (Arabic + English) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #f8fafc 0%, #eef2f5 100%);
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #2c6e9e;
+            border-bottom: 2px solid #2c6e9e;
+            padding-bottom: 4px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(145deg, #d9e2ef, #cbd5e1);
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+            border: 4px solid white;
+        }
+
+        .avatar i {
+            font-size: 5rem;
+            color: #1e3c72;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, #0f2b3d, #1b4f72);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 32px;
+            color: #334155;
+            font-size: 1.1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: #1e3c72;
+            color: white;
+            box-shadow: 0 8px 14px rgba(30, 60, 114, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #0f2b4f;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid #1e3c72;
+            color: #1e3c72;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #1e3c72;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #2c6e9e;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 20px 28px;
+            border-radius: 60px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skill-card i {
+            font-size: 1.8rem;
+            color: #1e3c72;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+            border-color: #b9d0f0;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            transition: 0.25s;
+            border: 1px solid #eef2ff;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-img {
+            background: #dce5f2;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #1f4662;
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            text-decoration: none;
+            font-weight: 700;
+            color: #1e3c72;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Contact Form + Social */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: space-between;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 28px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: 0.2s;
+            background: white;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2c6e9e;
+            box-shadow: 0 0 0 3px rgba(44, 110, 158, 0.1);
+        }
+
+        button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0f2b4f;
+            transform: scale(0.98);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 28px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            background: #eef2ff;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            color: #1e3c72;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            background: #1e3c72;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #4a627a;
+            background: #f1f5f9;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 760px) {
+            .nav-links {
+                gap: 1rem;
+                margin-top: 12px;
+            }
+            nav {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo"> Mohamed Al-Ahmadi </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#skills">المهارات</a></li>
+                <li><a href="#projects">أعمالي</a></li>
+                <li><a href="#contact">تواصل</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="container hero">
+            <div class="avatar">
+                <i class="fas fa-code"></i>
+            </div>
+            <h1>مرحباً، أنا محمد الأحمدي</h1>
+            <div class="tagline">مطور ويب مُبدع | أهتم بالتفاصيل والتجارب السلسة</div>
+            <p>أُحوّل الأفكار إلى تطبيقات ومواقع أنيقة وسريعة. خبرة في تطوير الواجهات والخوادم، وأحب تصميم حلول رقمية تلهم المستخدمين.</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">استعرض أعمالي</a>
+                <a href="#contact" class="btn btn-outline">تواصل معي</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">مهاراتي التقنية</h2>
+            <div class="skills-grid">
+                <div class="skill-card"><i class="fab fa-html5"></i> HTML5</div>
+                <div class="skill-card"><i class="fab fa-css3-alt"></i> CSS3</div>
+                <div class="skill-card"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
+                <div class="skill-card"><i class="fab fa-react"></i> React.js</div>
+                <div class="skill-card"><i class="fab fa-node-js"></i> Node.js</div>
+                <div class="skill-card"><i class="fas fa-database"></i> MongoDB</div>
+                <div class="skill-card"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+                <div class="skill-card"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">أحدث المشاريع</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img"><i class="fas fa-cloud-sun"></i></div>
+                    <div class="project-info">
+                        <h3>تطبيق الطقس الذكي</h3>
+                        <p>تطبيق تفاعلي يعرض حالة الطقس لحظياً باستخدام API، مع واجهة جذابة تتكيف مع كل الأجهزة.</p>
+                        <a href="#" class="project-link">عرض المشروع <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img"><i class="fas fa-store"></i></div>
+                    <div class="project-info">
+                        <h3>متجر إلكتروني حديث</h3>
+                        <p>منصة تسوق كاملة مع سلة مشتريات، نظام بحث متقدم، وتجربة مستخدم سلسة. (واجهة أمامية فقط)</p>
+                        <a href="#" class="project-link">عرض المشروع <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img"><i class="fas fa-tasks"></i></div>
+                    <div class="project-info">
+                        <h3>مدير المهام الذكي</h3>
+                        <p>تطبيق لإدارة المهام اليومية مع إشعارات ومرشحات، يساعد على زيادة الإنتاجية بطريقة بسيطة.</p>
+                        <a href="#" class="project-link">عرض المشروع <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معي</h2>
+            <div class="contact-flex">
+                <div class="contact-form">
+                    <form id="demoContactForm">
+                        <div class="input-group">
+                            <input type="text" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea rows="4" placeholder="أكتب رسالتك هنا ..." required></textarea>
+                        </div>
+                        <button type="submit" id="sendBtn">إرسال الرسالة</button>
+                    </form>
+                    <p id="formFeedback" style="margin-top: 16px; font-size: 0.9rem; color: #2b6e3c;"></p>
+                </div>
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 20px;">📬 معلومات الاتصال</h3>
+                    <p style="margin-bottom: 12px;"><i class="fas fa-envelope"></i> mohamed@example.com</p>
+                    <p style="margin-bottom: 12px;"><i class="fas fa-phone-alt"></i> +966 50 123 4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 محمد الأحمدي — جميع الحقوق محفوظة. صمم بكل <i class="fas fa-heart" style="color: #c44545;"></i> من أجلك</p>
+    </div>
+</footer>
+
+<script>
+    // Simple interactive feedback for the contact form (demo)
+    const form = document.getElementById('demoContactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Just simulate a success message
+        feedback.innerHTML = '✅ تم إرسال رسالتك بنجاح! سأتواصل معك قريباً.';
+        feedback.style.color = '#166534';
+        form.reset();
+        setTimeout(() => {
+            feedback.innerHTML = '';
+        }, 4000);
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
